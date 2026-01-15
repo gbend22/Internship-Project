@@ -9,4 +9,6 @@ import java.util.UUID;
 @Repository
 public interface CityRepository extends JpaRepository<City, UUID> {
     Optional<City> findByNameIgnoreCase(String name);
+
+    void deleteByName(String name);
 }
