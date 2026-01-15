@@ -67,10 +67,6 @@ public class RouteService {
                 return reconstructPath(fromCity, toCity, previous, distances);
             }
 
-            if (currentDistance > distances.getOrDefault(currentCityId, Long.MAX_VALUE)) {
-                continue;
-            }
-
             List<Road> neighbors = graph.getOrDefault(currentCityId, Collections.emptyList());
             for (Road road : neighbors) {
                 UUID neighborId = road.getToCity().getId();
